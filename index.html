@@ -1,0 +1,2405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GS.Fotografia — Fotógrafo Profissional em Brasília DF</title>
+  <meta name="description" content="GS.Fotografia — Fotógrafo profissional em Brasília DF. Especializado em casamentos, ensaios de casal, chá de fralda e eventos. Imagens que contam histórias inesquecíveis." />
+  <meta name="keywords" content="fotógrafo brasília, fotografia casamento df, ensaio de casal brasília, fotógrafo profissional brasília, chá de fralda fotografia" />
+  <meta name="author" content="GS.Fotografia" />
+  <meta property="og:title" content="GS.Fotografia — Fotógrafo Profissional em Brasília DF" />
+  <meta property="og:description" content="Imagens que contam histórias inesquecíveis. Fotógrafo profissional especializado em casamentos, ensaios e eventos em Brasília DF." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- ============================================================
+       ESTILOS PRINCIPAIS — GS.Fotografia
+       Organização: Reset → Variáveis → Base → Componentes → Seções → Media Queries
+  ============================================================ -->
+  <style>
+    /* ── RESET & BOX MODEL ── */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* ── VARIÁVEIS ── */
+    :root {
+      --bg:         #0A0A0A;
+      --bg-2:       #111111;
+      --bg-3:       #161616;
+      --gold:       #C9A96E;
+      --gold-light: #E2C898;
+      --gold-dark:  #A07840;
+      --text:       #F5F0E8;
+      --text-muted: #9A9080;
+      --text-dim:   #6A6055;
+      --border:     rgba(201,169,110,0.18);
+      --border-dim: rgba(201,169,110,0.08);
+      --font-title: 'Cormorant Garamond', Georgia, serif;
+      --font-body:  'Outfit', sans-serif;
+      --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+      --shadow:     0 8px 48px rgba(0,0,0,0.6);
+      --shadow-gold:0 4px 32px rgba(201,169,110,0.15);
+      --radius:     4px;
+      --max-w:      1240px;
+    }
+
+    /* ── BASE ── */
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul { list-style: none; }
+
+    /* ── UTILITÁRIOS ── */
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-title);
+      font-size: clamp(36px, 5vw, 58px);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 24px;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .section-subtitle {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 560px;
+      line-height: 1.8;
+    }
+
+    .divider {
+      width: 48px;
+      height: 1px;
+      background: var(--gold);
+      margin: 24px 0;
+      opacity: 0.7;
+    }
+
+    /* ── BOTÕES ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 15px 32px;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-gold);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: rgba(201,169,110,0.08);
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    /* ── ORNAMENTO DOURADO ── */
+    .ornament {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--gold);
+    }
+
+    .ornament::before,
+    .ornament::after {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.6;
+    }
+
+    /* ════════════════════════════════════════════
+       NAVBAR
+    ════════════════════════════════════════════ */
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 28px 0;
+      transition: background var(--transition), padding var(--transition), box-shadow var(--transition);
+    }
+
+    #navbar.scrolled {
+      background: rgba(10,10,10,0.96);
+      padding: 16px 0;
+      box-shadow: 0 1px 0 var(--border-dim), 0 8px 32px rgba(0,0,0,0.5);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: var(--font-title);
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+
+    .nav-logo span {
+      color: var(--gold);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .nav-menu a {
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: color var(--transition);
+      position: relative;
+    }
+
+    .nav-menu a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width var(--transition);
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a.active {
+      color: var(--gold);
+    }
+
+    .nav-menu a:hover::after,
+    .nav-menu a.active::after {
+      width: 100%;
+    }
+
+    /* hambúrguer */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 26px;
+      height: 1px;
+      background: var(--text);
+      transition: var(--transition);
+      transform-origin: left center;
+    }
+
+    .nav-toggle.open span:nth-child(1) { transform: rotate(42deg) translateY(-1px); }
+    .nav-toggle.open span:nth-child(2) { opacity: 0; transform: translateX(-8px); }
+    .nav-toggle.open span:nth-child(3) { transform: rotate(-42deg) translateY(1px); }
+
+    /* menu mobile */
+    .nav-mobile {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: rgba(10,10,10,0.98);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .nav-mobile.open {
+      display: flex;
+    }
+
+    .nav-mobile a {
+      font-family: var(--font-title);
+      font-size: 36px;
+      font-weight: 300;
+      color: var(--text);
+      letter-spacing: 0.04em;
+      transition: color var(--transition);
+    }
+
+    .nav-mobile a:hover {
+      color: var(--gold);
+    }
+
+    /* ════════════════════════════════════════════
+       HERO
+    ════════════════════════════════════════════ */
+    #inicio {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    /* Gradiente radial premium como background */
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(201,169,110,0.055) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 80% at 10% 80%, rgba(201,169,110,0.03) 0%, transparent 50%),
+        linear-gradient(180deg, rgba(10,10,10,0) 60%, rgba(10,10,10,1) 100%);
+    }
+
+    /* Grade sutil */
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(201,169,110,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,169,110,0.03) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+
+    /* Linha vertical decorativa */
+    .hero-line {
+      position: absolute;
+      top: 0;
+      right: 18%;
+      width: 1px;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent 0%, var(--gold) 30%, var(--gold) 70%, transparent 100%);
+      opacity: 0.1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .hero-eyebrow span {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-title {
+      font-family: var(--font-title);
+      font-size: clamp(48px, 7.5vw, 88px);
+      font-weight: 300;
+      line-height: 1.0;
+      color: var(--text);
+      margin-bottom: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+      font-weight: 300;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(15px, 1.8vw, 18px);
+      color: var(--text-muted);
+      line-height: 1.85;
+      margin-bottom: 48px;
+      max-width: 560px;
+      font-weight: 300;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 80px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      padding-top: 48px;
+      border-top: 1px solid var(--border-dim);
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-number {
+      font-family: var(--font-title);
+      font-size: 42px;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    /* Scroll indicator */
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      z-index: 1;
+    }
+
+    .hero-scroll span {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+      0%   { transform: scaleY(0); transform-origin: top; opacity: 0; }
+      40%  { transform: scaleY(1); transform-origin: top; opacity: 1; }
+      60%  { transform: scaleY(1); transform-origin: top; opacity: 1; }
+      100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+    }
+
+    /* ════════════════════════════════════════════
+       SOBRE
+    ════════════════════════════════════════════ */
+    #sobre {
+      background: var(--bg-2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #sobre::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: radial-gradient(ellipse 60% 50% at 0% 50%, rgba(201,169,110,0.035) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .sobre-img-wrap {
+      position: relative;
+    }
+
+    .sobre-img-frame {
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+    }
+
+    .sobre-img-frame::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border: 1px solid var(--border);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .sobre-img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(15%);
+      transition: transform 0.8s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    .sobre-img-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    /* Quadrado decorativo deslocado */
+    .sobre-img-deco {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: 140px;
+      height: 140px;
+      border: 1px solid var(--border);
+      z-index: 0;
+    }
+
+    .sobre-badge {
+      position: absolute;
+      top: 24px;
+      left: -24px;
+      background: var(--gold);
+      color: var(--bg);
+      padding: 14px 20px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      line-height: 1.5;
+      z-index: 3;
+    }
+
+    .sobre-badge strong {
+      display: block;
+      font-family: var(--font-title);
+      font-size: 28px;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .sobre-text {}
+
+    .sobre-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 32px;
+    }
+
+    .sobre-tag {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 7px 16px;
+    }
+
+    /* ════════════════════════════════════════════
+       SERVIÇOS
+    ════════════════════════════════════════════ */
+    #servicos {
+      background: var(--bg);
+    }
+
+    .servicos-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .servicos-header .section-subtitle {
+      margin: 0 auto;
+    }
+
+    .servicos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border-dim);
+      border: 1px solid var(--border-dim);
+    }
+
+    .servico-card {
+      background: var(--bg-2);
+      padding: 48px 36px;
+      transition: background var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .servico-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width var(--transition);
+    }
+
+    .servico-card:hover {
+      background: var(--bg-3);
+    }
+
+    .servico-card:hover::after {
+      width: 100%;
+    }
+
+    .servico-num {
+      font-family: var(--font-title);
+      font-size: 13px;
+      color: var(--gold);
+      letter-spacing: 0.2em;
+      margin-bottom: 24px;
+      opacity: 0.7;
+    }
+
+    .servico-icon {
+      width: 44px;
+      height: 44px;
+      margin-bottom: 20px;
+      color: var(--gold);
+      opacity: 0.8;
+    }
+
+    .servico-icon svg {
+      width: 100%;
+      height: 100%;
+      stroke: currentColor;
+      fill: none;
+    }
+
+    .servico-title {
+      font-family: var(--font-title);
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .servico-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    /* ════════════════════════════════════════════
+       PORTFÓLIO
+    ════════════════════════════════════════════ */
+    #portfolio {
+      background: var(--bg-2);
+    }
+
+    .portfolio-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .portfolio-header .section-subtitle {
+      margin: 0 auto;
+    }
+
+    /* Filtros */
+    .portfolio-filters {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+      border: 1px solid var(--border-dim);
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 14px 28px;
+      cursor: pointer;
+      transition: var(--transition);
+      border-right: 1px solid var(--border-dim);
+      position: relative;
+    }
+
+    .filter-btn:last-child {
+      border-right: none;
+    }
+
+    .filter-btn::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width var(--transition);
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      color: var(--gold);
+    }
+
+    .filter-btn.active::after {
+      width: 100%;
+    }
+
+    /* Grid do portfólio */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+
+    /* Cada item do portfólio */
+    .portfolio-item {
+      position: relative;
+      aspect-ratio: 4/5;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    /* Estado oculto pelo filtro */
+    .portfolio-item.hidden {
+      display: none;
+    }
+
+    .portfolio-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    .portfolio-item:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Overlay do hover */
+    .portfolio-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,10,10,0.85) 0%, rgba(10,10,10,0.2) 50%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .portfolio-item:hover .portfolio-overlay {
+      opacity: 1;
+    }
+
+    .portfolio-overlay-category {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .portfolio-overlay-title {
+      font-family: var(--font-title);
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--text);
+    }
+
+    /* Badge do canto superior — SEO placeholder */
+    .portfolio-item .img-placeholder {
+      position: absolute;
+      inset: 0;
+      background: var(--bg-3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .portfolio-item .img-placeholder svg {
+      width: 36px;
+      height: 36px;
+      stroke: var(--text-dim);
+      fill: none;
+    }
+
+    .portfolio-item .img-placeholder span {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    /* ════════════════════════════════════════════
+       CONTATO
+    ════════════════════════════════════════════ */
+    #contato {
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #contato::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 50%;
+      height: 100%;
+      background: radial-gradient(ellipse 80% 60% at 80% 50%, rgba(201,169,110,0.04) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .contato-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .contato-info {}
+
+    .contato-info-items {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .contato-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .contato-item-icon {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--gold);
+    }
+
+    .contato-item-icon svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+    }
+
+    .contato-item-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .contato-item-value {
+      font-size: 15px;
+      color: var(--text);
+      font-weight: 300;
+    }
+
+    .contato-item-value a {
+      color: var(--text);
+      transition: color var(--transition);
+    }
+
+    .contato-item-value a:hover {
+      color: var(--gold);
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #1B7A3E;
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 16px 28px;
+      margin-top: 40px;
+      transition: background var(--transition), transform var(--transition);
+      text-decoration: none;
+    }
+
+    .btn-whatsapp:hover {
+      background: #156030;
+      transform: translateY(-1px);
+    }
+
+    .btn-whatsapp svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    /* Formulário */
+    .contato-form-wrap {
+      background: var(--bg-2);
+      border: 1px solid var(--border-dim);
+      padding: 48px;
+    }
+
+    .form-title {
+      font-family: var(--font-title);
+      font-size: 28px;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 32px;
+    }
+
+    /* ── FORMULÁRIO ──
+       Estrutura preparada para integração futura com Google Apps Script.
+       O endpoint deve ser inserido em: contactForm.action = "SEU_ENDPOINT_AQUI"
+       no arquivo JavaScript ao final desta página.
+    */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--bg);
+      border: 1px solid var(--border-dim);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 300;
+      padding: 14px 16px;
+      outline: none;
+      transition: border-color var(--transition);
+      -webkit-appearance: none;
+      appearance: none;
+      border-radius: 0;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .form-group select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23C9A96E' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      padding-right: 40px;
+    }
+
+    .form-group select option {
+      background: var(--bg-2);
+      color: var(--text);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    /* Feedback de envio */
+    .form-feedback {
+      font-size: 13px;
+      padding: 14px 18px;
+      border-left: 3px solid var(--gold);
+      background: rgba(201,169,110,0.07);
+      color: var(--text);
+      display: none;
+    }
+
+    .form-feedback.visible {
+      display: block;
+    }
+
+    .form-feedback.loading {
+      border-color: var(--text-dim);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .form-feedback.error {
+      border-color: #b44;
+      background: rgba(180,68,68,0.07);
+      color: #e08888;
+    }
+
+    /* ════════════════════════════════════════════
+       FOOTER
+    ════════════════════════════════════════════ */
+    #footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border-dim);
+      padding: 48px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-logo {
+      font-family: var(--font-title);
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--text);
+    }
+
+    .footer-logo span {
+      color: var(--gold);
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0.05em;
+    }
+
+    .footer-top {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--gold);
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+      flex-shrink: 0;
+    }
+
+    .footer-top:hover {
+      background: rgba(201,169,110,0.1);
+      transform: translateY(-3px);
+    }
+
+    .footer-top svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+    }
+
+    /* ════════════════════════════════════════════
+       RESPONSIVO
+    ════════════════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .servicos-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .sobre-grid {
+        grid-template-columns: 1fr 1.4fr;
+        gap: 48px;
+      }
+    }
+
+    @media (max-width: 880px) {
+      .container { padding: 0 24px; }
+      .section { padding: 72px 0; }
+
+      .sobre-grid,
+      .contato-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .sobre-img-wrap {
+        max-width: 360px;
+        margin: 0 auto;
+      }
+
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contato-form-wrap {
+        padding: 32px 24px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-menu { display: none; }
+      .nav-toggle { display: flex; }
+
+      .hero-stats {
+        gap: 28px;
+      }
+
+      .stat-number {
+        font-size: 32px;
+      }
+
+      .servicos-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .portfolio-filters {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        width: 100%;
+      }
+
+      .filter-btn {
+        border-right: none;
+        border-bottom: 1px solid var(--border-dim);
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .hero-actions {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-stats {
+        flex-direction: column;
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ════════════════════════════════════════════
+       NAVBAR
+  ════════════════════════════════════════════ -->
+  <nav id="navbar" role="navigation" aria-label="Navegação principal">
+    <div class="container nav-inner">
+      <a href="#inicio" class="nav-logo" aria-label="GS.Fotografia — Início">
+        GS<span>.</span>Fotografia
+      </a>
+
+      <ul class="nav-menu" role="list">
+        <li><a href="#inicio"   class="nav-link active">Início</a></li>
+        <li><a href="#sobre"    class="nav-link">Sobre</a></li>
+        <li><a href="#servicos" class="nav-link">Serviços</a></li>
+        <li><a href="#portfolio"class="nav-link">Portfólio</a></li>
+        <li><a href="#contato"  class="nav-link">Contato</a></li>
+      </ul>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Menu mobile (sobrepõe a tela toda) -->
+  <nav class="nav-mobile" id="navMobile" aria-label="Menu mobile" role="navigation">
+    <a href="#inicio"    class="mobile-link">Início</a>
+    <a href="#sobre"     class="mobile-link">Sobre</a>
+    <a href="#servicos"  class="mobile-link">Serviços</a>
+    <a href="#portfolio" class="mobile-link">Portfólio</a>
+    <a href="#contato"   class="mobile-link">Contato</a>
+  </nav>
+
+  <!-- ════════════════════════════════════════════
+       HERO
+  ════════════════════════════════════════════ -->
+  <section id="inicio" aria-label="Apresentação principal">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-line"></div>
+    </div>
+
+    <div class="container">
+      <div class="hero-content">
+
+        <div class="hero-eyebrow" aria-hidden="true">
+          <span>Fotógrafo Profissional — Brasília DF</span>
+        </div>
+
+        <h1 class="hero-title">
+          Imagens que<br><em>contam histórias</em><br>inesquecíveis
+        </h1>
+
+        <p class="hero-subtitle">
+          Cada momento merece ser lembrado com a sensibilidade e precisão que ele carrega.
+          Com olhar artístico e entrega impecável, transformo instantes únicos em registros que
+          emocionam e resistem ao tempo.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#portfolio" class="btn btn-primary">Ver Portfólio</a>
+          <a href="#contato"   class="btn btn-outline">Solicitar Orçamento</a>
+        </div>
+
+        <div class="hero-stats" role="list" aria-label="Estatísticas">
+          <div class="stat-item" role="listitem">
+            <span class="stat-number">2+</span>
+            <span class="stat-label">Anos de experiência</span>
+          </div>
+          <div class="stat-item" role="listitem">
+            <span class="stat-number">14+</span>
+            <span class="stat-label">Projetos realizados</span>
+          </div>
+          <div class="stat-item" role="listitem">
+            <span class="stat-number">99%</span>
+            <span class="stat-label">Clientes satisfeitos</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="hero-scroll" aria-hidden="true">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════
+       SOBRE
+  ════════════════════════════════════════════ -->
+  <section id="sobre" class="section" aria-labelledby="sobre-title">
+    <div class="container">
+      <div class="sobre-grid">
+
+        <!-- Imagem com decorações -->
+        <div class="sobre-img-wrap">
+          <div class="sobre-badge" aria-hidden="true">
+            <strong>2+</strong>
+            anos de experiência
+          </div>
+          <div class="sobre-img-frame">
+            <!--
+              Substitua pela imagem real do fotógrafo:
+              assets/img/perfil.jpg
+            -->
+            <img src="assets/img/perfil.jpg"
+                 alt="Fotógrafo GS.Fotografia — Retrato profissional"
+                 onerror="this.style.display='none'; this.parentNode.insertAdjacentHTML('beforeend', '<div style=\'width:100%;height:100%;background:var(--bg-3);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;\'><svg width=\'48\' height=\'48\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%236A6055\' stroke-width=\'1\'><circle cx=\'12\' cy=\'8\' r=\'4\'/><path d=\'M6 20v-1a6 6 0 0 1 12 0v1\'/></svg><span style=\'font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-dim)\'>perfil.jpg</span></div>')" />
+          </div>
+          <div class="sobre-img-deco" aria-hidden="true"></div>
+        </div>
+
+        <!-- Texto -->
+        <div class="sobre-text">
+          <span class="section-label">Quem sou</span>
+          <h2 class="section-title" id="sobre-title">
+            Sensibilidade e<br><em>precisão</em> em cada clique
+          </h2>
+          <div class="divider" aria-hidden="true"></div>
+
+          <p style="color: var(--text-muted); line-height: 1.9; margin-bottom: 20px;">
+            Sou fotógrafo profissional baseado em Brasília DF, com mais de dois anos de atuação
+            no mercado. Ao longo da minha trajetória, construí um olhar atento aos detalhes que
+            fazem a diferença — a luz natural certa, a emoção genuína, o enquadramento que
+            transforma um registro comum em uma obra que emociona.
+          </p>
+          <p style="color: var(--text-muted); line-height: 1.9; margin-bottom: 20px;">
+            Meu trabalho une técnica apurada e sensibilidade artística para entregar imagens
+            que refletem com fidelidade a essência de cada momento. Da preparação ao produto final,
+            cada etapa é tratada com cuidado e atenção — porque sei que você merece muito mais
+            do que apenas fotos: merece memórias.
+          </p>
+          <p style="color: var(--text-muted); line-height: 1.9;">
+            Especializado em casamentos, ensaios de casal, chá de fralda e eventos corporativos
+            e sociais, atendo com dedicação e comprometimento em toda a região do Distrito Federal
+            e entorno.
+          </p>
+
+          <div class="sobre-tags" role="list" aria-label="Especialidades">
+            <span class="sobre-tag" role="listitem">Casamentos</span>
+            <span class="sobre-tag" role="listitem">Ensaios de Casal</span>
+            <span class="sobre-tag" role="listitem">Chá de Fralda</span>
+            <span class="sobre-tag" role="listitem">Eventos</span>
+            <span class="sobre-tag" role="listitem">Brasília DF</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════
+       SERVIÇOS
+       Para adicionar um novo serviço, copie um bloco
+       <article class="servico-card"> e ajuste o conteúdo.
+  ════════════════════════════════════════════ -->
+  <section id="servicos" class="section" aria-labelledby="servicos-title">
+    <div class="container">
+      <header class="servicos-header">
+        <span class="section-label">O que ofereço</span>
+        <h2 class="section-title" id="servicos-title">
+          Serviços <em>exclusivos</em><br>para cada momento
+        </h2>
+        <div class="divider" style="margin: 24px auto;" aria-hidden="true"></div>
+        <p class="section-subtitle">
+          Do planejamento à entrega, cuido de cada detalhe para que você receba
+          imagens que superem suas expectativas.
+        </p>
+      </header>
+
+      <div class="servicos-grid" role="list">
+
+        <!-- Serviço 1: Casamentos -->
+        <article class="servico-card" role="listitem">
+          <p class="servico-num">01</p>
+          <div class="servico-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 7.2c0 7.3-8 11.8-8 11.8z"/>
+              <circle cx="12" cy="10" r="2"/>
+            </svg>
+          </div>
+          <h3 class="servico-title">Casamentos</h3>
+          <p class="servico-desc">
+            Cobertura completa do seu grande dia — da preparação à festa. Capturo cada emoção,
+            troca de olhares e detalhe especial com elegância e discrição, entregando uma
+            narrativa visual que você vai querer rever para sempre.
+          </p>
+        </article>
+
+        <!-- Serviço 2: Ensaio de Casal -->
+        <article class="servico-card" role="listitem">
+          <p class="servico-num">02</p>
+          <div class="servico-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="7" r="3"/><circle cx="15" cy="7" r="3"/>
+              <path d="M3 20c0-4.4 2.7-8 6-8h6c3.3 0 6 3.6 6 8"/>
+            </svg>
+          </div>
+          <h3 class="servico-title">Ensaio de Casal</h3>
+          <p class="servico-desc">
+            Sessões fotográficas pensadas para exaltar a cumplicidade e o amor entre os dois.
+            Em locações internas ou externas, crio um ambiente descontraído para que a conexão
+            de vocês apareça naturalmente nas imagens.
+          </p>
+        </article>
+
+        <!-- Serviço 3: Cobertura de Eventos -->
+        <article class="servico-card" role="listitem">
+          <p class="servico-num">03</p>
+          <div class="servico-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+              <path d="M8 14h.01M12 14h.01M16 14h.01"/>
+            </svg>
+          </div>
+          <h3 class="servico-title">Cobertura de Eventos</h3>
+          <p class="servico-desc">
+            Eventos corporativos, sociais e comemorativos registrados com agilidade e precisão.
+            Garanto cobertura completa, destacando os momentos-chave e a atmosfera única
+            de cada ocasião.
+          </p>
+        </article>
+
+        <!-- Serviço 4: Chá de Fralda -->
+        <article class="servico-card" role="listitem">
+          <p class="servico-num">04</p>
+          <div class="servico-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/>
+              <circle cx="12" cy="9" r="2"/>
+            </svg>
+          </div>
+          <h3 class="servico-title">Chá de Fralda</h3>
+          <p class="servico-desc">
+            A chegada de um novo bebê é um dos momentos mais emocionantes da vida.
+            Fotografo cada detalhe da decoração, a emoção da família e as brincadeiras
+            com leveza e sensibilidade.
+          </p>
+        </article>
+
+        <!-- Serviço 5: Ocasiões Especiais -->
+        <article class="servico-card" role="listitem">
+          <p class="servico-num">05</p>
+          <div class="servico-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          </div>
+          <h3 class="servico-title">Ocasiões Especiais</h3>
+          <p class="servico-desc">
+            Aniversários, formaturas, comemorações em família e outras datas marcantes.
+            Cada ocasião tem sua própria história — e estou aqui para contar a sua
+            com imagens que durem uma vida.
+          </p>
+        </article>
+
+        <!--
+          ── SLOT PARA NOVOS SERVIÇOS ──
+          Para adicionar, copie o bloco <article> acima,
+          incremente o número e preencha título e descrição.
+
+        <article class="servico-card" role="listitem">
+          <p class="servico-num">06</p>
+          <div class="servico-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" stroke-width="1">...</svg>
+          </div>
+          <h3 class="servico-title">Fotografia Imobiliária</h3>
+          <p class="servico-desc">Descrição do serviço...</p>
+        </article>
+        -->
+
+        <!-- Célula vazia de alinhamento visual (par) -->
+        <div class="servico-card" style="background: var(--bg); pointer-events: none;" aria-hidden="true">
+          <p style="color: var(--text-dim); font-size: 13px; font-style: italic; margin-top: auto;">
+            Outros serviços em breve.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════
+       PORTFÓLIO
+       Para adicionar imagens: copie um <article class="portfolio-item">
+       e ajuste data-category, src e os textos do overlay.
+  ════════════════════════════════════════════ -->
+  <section id="portfolio" class="section" aria-labelledby="portfolio-title">
+    <div class="container">
+      <header class="portfolio-header">
+        <span class="section-label">Galeria</span>
+        <h2 class="section-title" id="portfolio-title">
+          Trabalhos que<br><em>falam por si</em>
+        </h2>
+        <div class="divider" style="margin: 24px auto;" aria-hidden="true"></div>
+        <p class="section-subtitle">
+          Cada projeto é uma história única. Navegue pelas categorias e veja como
+          cada momento pode se tornar uma imagem atemporal.
+        </p>
+      </header>
+
+      <!-- Botões de filtro
+           O atributo data-filter deve corresponder ao data-category dos itens.
+      -->
+      <div class="portfolio-filters" role="group" aria-label="Filtros do portfólio">
+        <button class="filter-btn active" data-filter="all"     type="button">Todos</button>
+        <button class="filter-btn"        data-filter="casamento"    type="button">Casamento</button>
+        <button class="filter-btn"        data-filter="casal"         type="button">Ensaio de Casal</button>
+        <button class="filter-btn"        data-filter="cha"           type="button">Chá de Fralda</button>
+        <button class="filter-btn"        data-filter="evento"        type="button">Eventos</button>
+      </div>
+
+      <!-- Grade do portfólio -->
+      <div class="portfolio-grid" id="portfolioGrid" role="list">
+
+        <!-- ── CASAMENTO ── portfolio-1.jpg até portfolio-6.jpg -->
+        <article class="portfolio-item" data-category="casamento" role="listitem">
+          <img src="assets/img/portfolio-1.jpg" alt="Casamento — Registro 1"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='none'; this.parentNode.querySelector('.img-placeholder').style.display='flex';" />
+          <div class="portfolio-overlay">
+            <span class="portfolio-overlay-category">Casamento</span>
+            <span class="portfolio-overlay-title">Cerimônia &amp; Emoção</span>
+          </div>
+          <div class="img-placeholder" style="display:none;">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>portfolio-1.jpg</span>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="casamento" role="listitem">
+          <img src="assets/img/portfolio-2.jpg" alt="Casamento — Registro 2"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='none'; this.parentNode.querySelector('.img-placeholder').style.display='flex';" />
+          <div class="portfolio-overlay">
+            <span class="portfolio-overlay-category">Casamento</span>
+            <span class="portfolio-overlay-title">Troca de Alianças</span>
+          </div>
+          <div class="img-placeholder" style="display:none;">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>portfolio-2.jpg</span>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="casamento" role="listitem">
+          <img src="assets/img/portfolio-3.jpg" alt="Casamento — Registro 3"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='none'; this.parentNode.querySelector('.img-placeholder').style.display='flex';" />
+          <div class="portfolio-overlay">
+            <span class="portfolio-overlay-category">Casamento</span>
+            <span class="portfolio-overlay-title">Detalhes do Dia</span>
+          </div>
+          <div class="img-placeholder" style="display:none;">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>portfolio-3.jpg</span>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="casamento" role="listitem">
+          <img src="assets/img/portfolio-4.jpg" alt="Casamento — Registro 4"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='none'; this.parentNode.querySelector('.img-placeholder').style.display='flex';" />
+          <div class="portfolio-overlay">
+            <span class="portfolio-overlay-category">Casamento</span>
+            <span class="portfolio-overlay-title">Festa &amp; Celebração</span>
+          </div>
+          <div class="img-placeholder" style="display:none;">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>portfolio-4.jpg</span>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="casamento" role="listitem">
+          <img src="assets/img/portfolio-5.jpg" alt="Casamento — Registro 5"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='none'; this.parentNode.querySelector('.img-placeholder').style.display='flex';" />
+          <div class="portfolio-overlay">
+            <span class="portfolio-overlay-category">Casamento</span>
+            <span class="portfolio-overlay-title">Noivos</span>
+          </div>
+          <div class="img-placeholder" style="display:none;">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>portfolio-5.jpg</span>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="casamento" role="listitem">
+          <img src="assets/img/portfolio-6.jpg" alt="Casamento — Registro 6"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='none'; this.parentNode.querySelector('.img-placeholder').style.display='flex';" />
+          <div class="portfolio-overlay">
+            <span class="portfolio-overlay-category">Casamento</span>
+            <span class="portfolio-overlay-title">Amor &amp; Eternidade</span>
+          </div>
+          <div class="img-placeholder" style="display:none;">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>portfolio-6.jpg</span>
+          </div>
+        </article>
+
+        <!-- ── ENSAIO DE CASAL ── casal-01.jpg até casal-06.jpg -->
+        <article class="portfolio-item" data-category="casal" role="listitem">
+          <img src="assets/img/casal-01.jpg" alt="Ensaio de Casal — Registro 1"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='none'; this.parentNode.querySelector('.img-placeholder').style.display='flex';" />
+          <div class="portfolio-overlay">
+            <span class="portfolio-overlay-category">Ensaio de Casal</span>
+            <span class="portfolio-overlay-title">Cumplicidade</span>
+          </div>
+          <div class="img-placeholder" style="display:none;">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>casal-01.jpg</span>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="casal" role="listitem">
+          <img src="assets/img/casal-02.jpg" alt="Ensaio de Casal — Registro 2"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='none'; this.parentNode.querySelector('.img-placeholder').style.display='flex';" />
+          <div class="portfolio-overlay">
+            <span class="portfolio-overlay-category">Ensaio de Casal</span>
+            <span class="portfolio-overlay-title">Conexão</span>
+          </div>
+          <div class="img-placeholder" style="display:none;">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>casal-02.jpg</span>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="casal" role="listitem">
+          <img src="assets/img/casal-03.jpg" alt="Ensaio de Casal — Registro 3"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='none'; this.parentNode.querySelector('.img-placeholder').style.display='flex';" />
+          <div class="portfolio-overlay">
+            <span class="portfolio-overlay-category">Ensaio de Casal</span>
+            <span class="portfolio-overlay-title">Luz Natural</span>
+          </div>
+          <div class="img-placeholder" style="display:none;">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>casal-03.jpg</span>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="casal" role="listitem">
+          <img src="assets/img/casal-04.jpg" alt="Ensaio de Casal — Registro 4"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='none'; this.parentNode.querySelector('.img-placeholder').style.display='flex';" />
+          <div class="portfolio-overlay">
+            <span class="portfolio-overlay-category">Ensaio de Casal</span>
+            <span class="portfolio-overlay-title">Intimidade</span>
+          </div>
+          <div class="img-placeholder" style="display:none;">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>casal-04.jpg</span>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="casal" role="listitem">
+          <img src="assets/img/casal-05.jpg" alt="Ensaio de Casal — Registro 5"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='none'; this.parentNode.querySelector('.img-placeholder').style.display='flex';" />
+          <div class="portfolio-overlay">
+            <span class="portfolio-overlay-category">Ensaio de Casal</span>
+            <span class="portfolio-overlay-title">Olhares</span>
+          </div>
+          <div class="img-placeholder" style="display:none;">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>casal-05.jpg</span>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="casal" role="listitem">
+          <img src="assets/img/casal-06.jpg" alt="Ensaio de Casal — Registro 6"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='none'; this.parentNode.querySelector('.img-placeholder').style.display='flex';" />
+          <div class="portfolio-overlay">
+            <span class="portfolio-overlay-category">Ensaio de Casal</span>
+            <span class="portfolio-overlay-title">Memórias</span>
+          </div>
+          <div class="img-placeholder" style="display:none;">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>casal-06.jpg</span>
+          </div>
+        </article>
+
+        <!-- ── CHÁ DE FRALDA ── cha-01.jpg até cha-06.jpg -->
+        <article class="portfolio-item" data-category="cha" role="listitem">
+          <img src="assets/img/cha-01.jpg" alt="Chá de Fralda — Registro 1"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='none'; this.parentNode.querySelector('.img-placeholder').style.display='flex';" />
+          <div class="portfolio-overlay">
+            <span class="portfolio-overlay-category">Chá de Fralda</span>
+            <span class="portfolio-overlay-title">Expectativa</span>
+          </div>
+          <div class="img-placeholder" style="display:none;">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>cha-01.jpg</span>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="cha" role="listitem">
+          <img src="assets/img/cha-02.jpg" alt="Chá de Fralda — Registro 2"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='none'; this.parentNode.querySelector('.img-placeholder').style.display='flex';" />
+          <div class="portfolio-overlay">
+            <span class="portfolio-overlay-category">Chá de Fralda</span>
+            <span class="portfolio-overlay-title">Família</span>
+          </div>
+          <div class="img-placeholder" style="display:none;">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>cha-02.jpg</span>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="cha" role="listitem">
+          <img src="assets/img/cha-03.jpg" alt="Chá de Fralda — Registro 3"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='none'; this.parentNode.querySelector('.img-placeholder').style.display='flex';" />
+          <div class="portfolio-overlay">
+            <span class="portfolio-overlay-category">Chá de Fralda</span>
+            <span class="portfolio-overlay-title">Decoração</span>
+          </div>
+          <div class="img-placeholder" style="display:none;">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>cha-03.jpg</span>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="cha" role="listitem">
+          <img src="assets/img/cha-04.jpg" alt="Chá de Fralda — Registro 4"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='none'; this.parentNode.querySelector('.img-placeholder').style.display='flex';" />
+          <div class="portfolio-overlay">
+            <span class="portfolio-overlay-category">Chá de Fralda</span>
+            <span class="portfolio-overlay-title">Alegria</span>
+          </div>
+          <div class="img-placeholder" style="display:none;">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>cha-04.jpg</span>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="cha" role="listitem">
+          <img src="assets/img/cha-05.jpg" alt="Chá de Fralda — Registro 5"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='none'; this.parentNode.querySelector('.img-placeholder').style.display='flex';" />
+          <div class="portfolio-overlay">
+            <span class="portfolio-overlay-category">Chá de Fralda</span>
+            <span class="portfolio-overlay-title">Brincadeiras</span>
+          </div>
+          <div class="img-placeholder" style="display:none;">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>cha-05.jpg</span>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="cha" role="listitem">
+          <img src="assets/img/cha-06.jpg" alt="Chá de Fralda — Registro 6"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='none'; this.parentNode.querySelector('.img-placeholder').style.display='flex';" />
+          <div class="portfolio-overlay">
+            <span class="portfolio-overlay-category">Chá de Fralda</span>
+            <span class="portfolio-overlay-title">Amor de Mãe</span>
+          </div>
+          <div class="img-placeholder" style="display:none;">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>cha-06.jpg</span>
+          </div>
+        </article>
+
+        <!-- ── EVENTOS ── evento-01.jpg até evento-06.jpg -->
+        <article class="portfolio-item" data-category="evento" role="listitem">
+          <img src="assets/img/evento-01.jpg" alt="Eventos — Registro 1"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='none'; this.parentNode.querySelector('.img-placeholder').style.display='flex';" />
+          <div class="portfolio-overlay">
+            <span class="portfolio-overlay-category">Evento</span>
+            <span class="portfolio-overlay-title">Abertura</span>
+          </div>
+          <div class="img-placeholder" style="display:none;">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>evento-01.jpg</span>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="evento" role="listitem">
+          <img src="assets/img/evento-02.jpg" alt="Eventos — Registro 2"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='none'; this.parentNode.querySelector('.img-placeholder').style.display='flex';" />
+          <div class="portfolio-overlay">
+            <span class="portfolio-overlay-category">Evento</span>
+            <span class="portfolio-overlay-title">Networking</span>
+          </div>
+          <div class="img-placeholder" style="display:none;">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>evento-02.jpg</span>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="evento" role="listitem">
+          <img src="assets/img/evento-03.jpg" alt="Eventos — Registro 3"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='none'; this.parentNode.querySelector('.img-placeholder').style.display='flex';" />
+          <div class="portfolio-overlay">
+            <span class="portfolio-overlay-category">Evento</span>
+            <span class="portfolio-overlay-title">Cobertura</span>
+          </div>
+          <div class="img-placeholder" style="display:none;">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>evento-03.jpg</span>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="evento" role="listitem">
+          <img src="assets/img/evento-04.jpg" alt="Eventos — Registro 4"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='none'; this.parentNode.querySelector('.img-placeholder').style.display='flex';" />
+          <div class="portfolio-overlay">
+            <span class="portfolio-overlay-category">Evento</span>
+            <span class="portfolio-overlay-title">Palco</span>
+          </div>
+          <div class="img-placeholder" style="display:none;">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>evento-04.jpg</span>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="evento" role="listitem">
+          <img src="assets/img/evento-05.jpg" alt="Eventos — Registro 5"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='none'; this.parentNode.querySelector('.img-placeholder').style.display='flex';" />
+          <div class="portfolio-overlay">
+            <span class="portfolio-overlay-category">Evento</span>
+            <span class="portfolio-overlay-title">Encerramento</span>
+          </div>
+          <div class="img-placeholder" style="display:none;">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>evento-05.jpg</span>
+          </div>
+        </article>
+
+        <article class="portfolio-item" data-category="evento" role="listitem">
+          <img src="assets/img/evento-06.jpg" alt="Eventos — Registro 6"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='none'; this.parentNode.querySelector('.img-placeholder').style.display='flex';" />
+          <div class="portfolio-overlay">
+            <span class="portfolio-overlay-category">Evento</span>
+            <span class="portfolio-overlay-title">Celebração</span>
+          </div>
+          <div class="img-placeholder" style="display:none;">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>evento-06.jpg</span>
+          </div>
+        </article>
+
+      </div><!-- /portfolio-grid -->
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════
+       CONTATO
+  ════════════════════════════════════════════ -->
+  <section id="contato" class="section" aria-labelledby="contato-title">
+    <div class="container">
+      <div class="contato-grid">
+
+        <!-- Informações de contato -->
+        <div class="contato-info">
+          <span class="section-label">Entre em contato</span>
+          <h2 class="section-title" id="contato-title">
+            Vamos criar<br>algo <em>especial</em><br>juntos
+          </h2>
+          <div class="divider" aria-hidden="true"></div>
+          <p style="color: var(--text-muted); font-size: 15px; line-height: 1.85; max-width: 360px;">
+            Solicite um orçamento sem compromisso. Respondo com agilidade para
+            entendermos suas necessidades e criar a proposta ideal para você.
+          </p>
+
+          <div class="contato-info-items">
+
+            <div class="contato-item">
+              <div class="contato-item-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+              </div>
+              <div>
+                <span class="contato-item-label">E-mail</span>
+                <span class="contato-item-value">
+                  <a href="mailto:agranpolo1@gmail.com">agranpolo1@gmail.com</a>
+                </span>
+              </div>
+            </div>
+
+            <div class="contato-item">
+              <div class="contato-item-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.39 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.54a16 16 0 0 0 5.55 5.55l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </div>
+              <div>
+                <span class="contato-item-label">WhatsApp</span>
+                <span class="contato-item-value">
+                  <a href="https://wa.me/5561992651106" target="_blank" rel="noopener">(61) 99265-1106</a>
+                </span>
+              </div>
+            </div>
+
+            <div class="contato-item">
+              <div class="contato-item-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                </svg>
+              </div>
+              <div>
+                <span class="contato-item-label">Instagram</span>
+                <span class="contato-item-value">
+                  <a href="https://www.instagram.com/igab.el" target="_blank" rel="noopener">@igab.el</a>
+                </span>
+              </div>
+            </div>
+
+            <div class="contato-item">
+              <div class="contato-item-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <div>
+                <span class="contato-item-label">Localização</span>
+                <span class="contato-item-value">Brasília, Distrito Federal</span>
+              </div>
+            </div>
+
+          </div><!-- /contato-info-items -->
+
+          <a href="https://wa.me/5561992651106?text=Olá%2C%20gostaria%20de%20solicitar%20um%20orçamento%20para%20um%20ensaio%20fotográfico."
+             target="_blank"
+             rel="noopener"
+             class="btn-whatsapp"
+             aria-label="Enviar mensagem pelo WhatsApp">
+            <!-- WhatsApp SVG icon -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+            </svg>
+            Chamar no WhatsApp
+          </a>
+        </div>
+
+        <!-- Formulário de contato -->
+        <div class="contato-form-wrap">
+          <h3 class="form-title">Solicite seu Orçamento</h3>
+
+          <!--
+            ════════════════════════════════════════════
+            FORMULÁRIO DE CONTATO — GS.Fotografia
+            ────────────────────────────────────────────
+            INTEGRAÇÃO FUTURA COM GOOGLE APPS SCRIPT:
+            1. Crie uma Planilha Google e acesse Extensões > Apps Script
+            2. Cole o script de recebimento de POST com doPost(e)
+            3. Publique como Web App (Execute as: Me / Anyone)
+            4. Copie a URL gerada
+            5. No JavaScript ao final desta página, substitua
+               GOOGLE_SHEETS_ENDPOINT pela URL do Web App
+            ════════════════════════════════════════════
+          -->
+          <form
+            id="contactForm"
+            class="contact-form"
+            novalidate
+            aria-label="Formulário de orçamento"
+          >
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nome">Nome completo</label>
+                <input
+                  type="text"
+                  id="nome"
+                  name="nome"
+                  placeholder="Seu nome"
+                  required
+                  autocomplete="name"
+                />
+              </div>
+              <div class="form-group">
+                <label for="telefone">Telefone / WhatsApp</label>
+                <input
+                  type="tel"
+                  id="telefone"
+                  name="telefone"
+                  placeholder="(61) 99999-9999"
+                  autocomplete="tel"
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">E-mail</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="seuemail@exemplo.com"
+                required
+                autocomplete="email"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="servico">Tipo de serviço</label>
+              <select id="servico" name="servico" required>
+                <option value=""          disabled selected>Selecione um serviço</option>
+                <option value="casamento">Casamento</option>
+                <option value="casal">Ensaio de Casal</option>
+                <option value="cha">Chá de Fralda</option>
+                <option value="evento">Cobertura de Evento</option>
+                <option value="especial">Ocasião Especial</option>
+                <option value="outro">Outro</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="mensagem">Mensagem</label>
+              <textarea
+                id="mensagem"
+                name="mensagem"
+                placeholder="Conte um pouco sobre o que você precisa: data, local, número de pessoas..."
+                required
+              ></textarea>
+            </div>
+
+            <!-- Feedback visual para o usuário -->
+            <div id="formFeedback" class="form-feedback" role="alert" aria-live="polite"></div>
+
+            <button type="submit" class="btn btn-primary" id="submitBtn">
+              Enviar Mensagem
+            </button>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════ -->
+  <footer id="footer" role="contentinfo">
+    <div class="container footer-inner">
+      <span class="footer-logo">GS<span>.</span>Fotografia</span>
+
+      <p class="footer-copy">
+        &copy; 2026 GS.Fotografia — Todos os direitos reservados.
+        Brasília, Distrito Federal.
+      </p>
+
+      <button
+        class="footer-top"
+        id="backToTop"
+        aria-label="Voltar ao topo da página"
+        type="button"
+      >
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="18 15 12 9 6 15"/>
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT — GS.Fotografia
+       ES5 puro: var, function(), sem arrow functions
+       Funcionalidades:
+         1. Navbar scroll
+         2. Menu hambúrguer mobile
+         3. Filtro do portfólio
+         4. Link ativo por seção visível (IntersectionObserver / fallback scroll)
+         5. Formulário com feedback visual + preparação para Google Sheets
+  ============================================================ -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ── 1. NAVBAR SCROLL ──────────────────────────────────── */
+      var navbar  = document.getElementById('navbar');
+      var scrollThreshold = 80;
+
+      function onScroll() {
+        if (window.pageYOffset > scrollThreshold) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll(); // estado inicial
+
+      /* ── 2. MENU HAMBÚRGUER ────────────────────────────────── */
+      var navToggle  = document.getElementById('navToggle');
+      var navMobile  = document.getElementById('navMobile');
+      var mobileLinks = navMobile.querySelectorAll('.mobile-link');
+
+      function openMenu() {
+        navToggle.classList.add('open');
+        navMobile.classList.add('open');
+        navToggle.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeMenu() {
+        navToggle.classList.remove('open');
+        navMobile.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      }
+
+      navToggle.addEventListener('click', function () {
+        if (navMobile.classList.contains('open')) {
+          closeMenu();
+        } else {
+          openMenu();
+        }
+      });
+
+      /* Fechar ao clicar em um link mobile */
+      for (var i = 0; i < mobileLinks.length; i++) {
+        mobileLinks[i].addEventListener('click', function () {
+          closeMenu();
+        });
+      }
+
+      /* Fechar com tecla Esc */
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && navMobile.classList.contains('open')) {
+          closeMenu();
+        }
+      });
+
+      /* ── 3. FILTRO DO PORTFÓLIO ────────────────────────────── */
+      var filterBtns    = document.querySelectorAll('.filter-btn');
+      var portfolioItems = document.querySelectorAll('.portfolio-item');
+
+      function filterPortfolio(category) {
+        for (var j = 0; j < portfolioItems.length; j++) {
+          var item = portfolioItems[j];
+          if (category === 'all' || item.getAttribute('data-category') === category) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        }
+      }
+
+      for (var k = 0; k < filterBtns.length; k++) {
+        filterBtns[k].addEventListener('click', function () {
+          // Atualiza botão ativo
+          for (var m = 0; m < filterBtns.length; m++) {
+            filterBtns[m].classList.remove('active');
+          }
+          this.classList.add('active');
+
+          // Filtra itens
+          var cat = this.getAttribute('data-filter');
+          filterPortfolio(cat);
+        });
+      }
+
+      /* ── 4. LINK ATIVO NA NAVEGAÇÃO ────────────────────────── */
+      var navLinks = document.querySelectorAll('.nav-link');
+      var sections = document.querySelectorAll('section[id]');
+
+      function setActiveLink(id) {
+        for (var n = 0; n < navLinks.length; n++) {
+          var href = navLinks[n].getAttribute('href');
+          if (href === '#' + id) {
+            navLinks[n].classList.add('active');
+          } else {
+            navLinks[n].classList.remove('active');
+          }
+        }
+      }
+
+      /* Usa IntersectionObserver se disponível */
+      if ('IntersectionObserver' in window) {
+        var observerOptions = {
+          rootMargin: '-40% 0px -55% 0px'
+        };
+
+        var sectionObserver = new IntersectionObserver(function (entries) {
+          for (var p = 0; p < entries.length; p++) {
+            if (entries[p].isIntersecting) {
+              setActiveLink(entries[p].target.id);
+            }
+          }
+        }, observerOptions);
+
+        for (var q = 0; q < sections.length; q++) {
+          sectionObserver.observe(sections[q]);
+        }
+      } else {
+        /* Fallback: scroll listener simples */
+        window.addEventListener('scroll', function () {
+          var scrollPos = window.pageYOffset + 200;
+          for (var r = 0; r < sections.length; r++) {
+            var sec = sections[r];
+            if (sec.offsetTop <= scrollPos && sec.offsetTop + sec.offsetHeight > scrollPos) {
+              setActiveLink(sec.id);
+              break;
+            }
+          }
+        }, { passive: true });
+      }
+
+      /* ── 5. BOTÃO VOLTAR AO TOPO ───────────────────────────── */
+      var backToTop = document.getElementById('backToTop');
+
+      backToTop.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      /* ── 6. FORMULÁRIO DE CONTATO ──────────────────────────── */
+      /*
+        ════════════════════════════════════════════════════════════
+        INTEGRAÇÃO COM GOOGLE SHEETS (futuro):
+        Substitua a string abaixo pela URL do Web App do Google Apps Script:
+
+        var GOOGLE_SHEETS_ENDPOINT = 'https://script.google.com/macros/s/SEU_ID_AQUI/exec';
+
+        Em seguida, substitua o bloco simulateSubmit() por uma chamada fetch real:
+
+        fetch(GOOGLE_SHEETS_ENDPOINT, {
+          method: 'POST',
+          body: new FormData(contactForm)
+        })
+        .then(function(res) { return res.json(); })
+        .then(function(data) { showFeedback('success', '...'); })
+        .catch(function(err) { showFeedback('error', '...'); });
+        ════════════════════════════════════════════════════════════
+      */
+
+      /* URL do endpoint — preencher quando integrar Google Sheets */
+      var GOOGLE_SHEETS_ENDPOINT = ''; // <- cole aqui a URL do Google Apps Script
+
+      var contactForm = document.getElementById('contactForm');
+      var formFeedback = document.getElementById('formFeedback');
+      var submitBtn    = document.getElementById('submitBtn');
+
+      function showFeedback(type, message) {
+        formFeedback.className = 'form-feedback visible';
+        if (type === 'loading') {
+          formFeedback.classList.add('loading');
+        } else if (type === 'error') {
+          formFeedback.classList.add('error');
+        }
+        formFeedback.textContent = message;
+      }
+
+      function hideFeedback() {
+        formFeedback.className = 'form-feedback';
+        formFeedback.textContent = '';
+      }
+
+      function setLoading(isLoading) {
+        if (isLoading) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Enviando...';
+        } else {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Enviar Mensagem';
+        }
+      }
+
+      /* Validação simples */
+      function validateForm() {
+        var nome      = document.getElementById('nome').value.trim();
+        var email     = document.getElementById('email').value.trim();
+        var servico   = document.getElementById('servico').value;
+        var mensagem  = document.getElementById('mensagem').value.trim();
+
+        if (!nome) {
+          showFeedback('error', 'Por favor, informe seu nome.');
+          return false;
+        }
+        if (!email || email.indexOf('@') === -1) {
+          showFeedback('error', 'Por favor, informe um e-mail válido.');
+          return false;
+        }
+        if (!servico) {
+          showFeedback('error', 'Por favor, selecione o tipo de serviço.');
+          return false;
+        }
+        if (!mensagem) {
+          showFeedback('error', 'Por favor, escreva uma mensagem.');
+          return false;
+        }
+        return true;
+      }
+
+      /* Envio simulado (substitua por fetch real quando integrar o Google Sheets) */
+      function simulateSubmit() {
+        setLoading(true);
+        showFeedback('loading', 'Enviando sua mensagem...');
+
+        setTimeout(function () {
+          setLoading(false);
+          showFeedback('success',
+            'Mensagem enviada com sucesso! Retornarei o contato em breve. Obrigado!'
+          );
+          contactForm.reset();
+        }, 1800);
+      }
+
+      /* Envio real via Google Apps Script */
+      function realSubmit() {
+        setLoading(true);
+        showFeedback('loading', 'Enviando sua mensagem...');
+
+        var formData = new FormData(contactForm);
+
+        /* fetch com fallback XHR para compatibilidade máxima */
+        if (typeof fetch !== 'undefined') {
+          fetch(GOOGLE_SHEETS_ENDPOINT, {
+            method: 'POST',
+            body: formData
+          })
+          .then(function (res) { return res.json(); })
+          .then(function () {
+            setLoading(false);
+            showFeedback('success',
+              'Mensagem enviada! Entraremos em contato em breve. Obrigado!'
+            );
+            contactForm.reset();
+          })
+          .catch(function () {
+            setLoading(false);
+            showFeedback('error',
+              'Erro ao enviar. Por favor, tente pelo WhatsApp ou e-mail.'
+            );
+          });
+        } else {
+          /* Fallback XHR (IE11+) */
+          var xhr = new XMLHttpRequest();
+          xhr.open('POST', GOOGLE_SHEETS_ENDPOINT);
+          xhr.onload = function () {
+            setLoading(false);
+            showFeedback('success',
+              'Mensagem enviada! Entraremos em contato em breve. Obrigado!'
+            );
+            contactForm.reset();
+          };
+          xhr.onerror = function () {
+            setLoading(false);
+            showFeedback('error',
+              'Erro ao enviar. Por favor, tente pelo WhatsApp ou e-mail.'
+            );
+          };
+          xhr.send(formData);
+        }
+      }
+
+      contactForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        hideFeedback();
+
+        if (!validateForm()) {
+          return;
+        }
+
+        /*
+          Lógica de decisão:
+          - Se GOOGLE_SHEETS_ENDPOINT estiver preenchido, usa o envio real.
+          - Caso contrário, usa a simulação visual.
+        */
+        if (GOOGLE_SHEETS_ENDPOINT && GOOGLE_SHEETS_ENDPOINT.length > 0) {
+          realSubmit();
+        } else {
+          simulateSubmit();
+        }
+      });
+
+    })(); // IIFE — isolamento de escopo
+  </script>
+</body>
+</html>
